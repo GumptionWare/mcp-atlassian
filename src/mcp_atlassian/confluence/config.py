@@ -2,7 +2,7 @@
 
 import logging
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Literal
 
 from ..utils.env import get_custom_headers, is_env_ssl_verify
@@ -26,8 +26,8 @@ class ConfluenceConfig:
     url: str  # Base URL for Confluence
     auth_type: Literal["basic", "pat", "oauth"]  # Authentication type
     username: str | None = None  # Email or username
-    api_token: str | None = None  # API token used as password
-    personal_token: str | None = None  # Personal access token (Server/DC)
+    api_token: str | None = field(default=None, repr=False)  # API token
+    personal_token: str | None = field(default=None, repr=False)  # PAT
     oauth_config: OAuthConfig | BYOAccessTokenOAuthConfig | None = None
     ssl_verify: bool = True  # Whether to verify SSL certificates
     spaces_filter: str | None = None  # List of space keys to filter searches
@@ -38,7 +38,7 @@ class ConfluenceConfig:
     custom_headers: dict[str, str] | None = None  # Custom HTTP headers
     client_cert: str | None = None  # Client certificate file path (.pem)
     client_key: str | None = None  # Client private key file path (.pem)
-    client_key_password: str | None = None  # Password for encrypted private key
+    client_key_password: str | None = field(default=None, repr=False)  # Key password
     timeout: int = 75  # Connection timeout in seconds
 
     @property

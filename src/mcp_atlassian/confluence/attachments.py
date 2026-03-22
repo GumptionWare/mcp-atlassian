@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from ..models.confluence import ConfluenceAttachment
+from ..utils.env import get_upload_base_dir
 from ..utils.io import validate_safe_path
 from ..utils.urls import resolve_relative_url
 from .client import ConfluenceClient
@@ -63,6 +64,13 @@ class AttachmentsMixin(ConfluenceClient, AttachmentsOperationsProto):
             # Convert to absolute path if relative
             if not os.path.isabs(file_path):
                 file_path = os.path.abspath(file_path)
+
+            # Guard against path traversal (resolves symlinks)
+            try:
+                validate_safe_path(file_path, base_dir=get_upload_base_dir())
+            except ValueError as e:
+                logger.error(f"Path traversal blocked: {e}")
+                return {"success": False, "error": str(e)}
 
             # Check if file exists
             if not os.path.exists(file_path):

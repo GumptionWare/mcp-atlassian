@@ -2,7 +2,7 @@
 
 import logging
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Literal
 
 from ..utils.env import get_custom_headers, is_env_ssl_verify
@@ -98,8 +98,8 @@ class JiraConfig:
     url: str  # Base URL for Jira
     auth_type: Literal["basic", "pat", "oauth"]  # Authentication type
     username: str | None = None  # Email or username (Cloud)
-    api_token: str | None = None  # API token (Cloud)
-    personal_token: str | None = None  # Personal access token (Server/DC)
+    api_token: str | None = field(default=None, repr=False)  # API token (Cloud)
+    personal_token: str | None = field(default=None, repr=False)  # PAT (Server/DC)
     oauth_config: OAuthConfig | BYOAccessTokenOAuthConfig | None = None
     ssl_verify: bool = True  # Whether to verify SSL certificates
     projects_filter: str | None = None  # List of project keys to filter searches

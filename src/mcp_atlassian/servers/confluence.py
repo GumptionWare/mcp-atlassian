@@ -26,6 +26,11 @@ from mcp_atlassian.utils.urls import resolve_relative_url
 logger = logging.getLogger(__name__)
 
 
+def escape_cql_string(value: str) -> str:
+    """Escape a value for safe interpolation into a CQL double-quoted string."""
+    return value.replace("\\", "\\\\").replace('"', '\\"')
+
+
 confluence_mcp = FastMCP(
     name="Confluence MCP Service",
     instructions="Provides tools for interacting with Atlassian Confluence.",
@@ -102,7 +107,8 @@ async def search(
     ):
         original_query = query
         try:
-            query = f'siteSearch ~ "{original_query}"'
+            escaped_query = escape_cql_string(original_query)
+            query = f'siteSearch ~ "{escaped_query}"'
             logger.info(
                 f"Converting simple search term to CQL using siteSearch: {query}"
             )
@@ -111,7 +117,7 @@ async def search(
             )
         except Exception as e:
             logger.warning(f"siteSearch failed ('{e}'), falling back to text search.")
-            query = f'text ~ "{original_query}"'
+            query = f'text ~ "{escaped_query}"'
             logger.info(f"Falling back to text search with CQL: {query}")
             pages = confluence_fetcher.search(
                 query, limit=limit, spaces_filter=spaces_filter

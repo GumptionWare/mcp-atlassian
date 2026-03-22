@@ -1100,7 +1100,7 @@ async def get_agile_boards(
 )
 async def get_board_issues(
     ctx: Context,
-    board_id: Annotated[str, Field(description="The id of the board (e.g., '1001')")],
+    board_id: Annotated[str, Field(description="The id of the board (e.g., '1001')", pattern=r"^\d+$")],
     jql: Annotated[
         str,
         Field(
@@ -1180,7 +1180,7 @@ async def get_board_issues(
 )
 async def get_sprints_from_board(
     ctx: Context,
-    board_id: Annotated[str, Field(description="The id of board (e.g., '1000')")],
+    board_id: Annotated[str, Field(description="The id of board (e.g., '1000')", pattern=r"^\d+$")],
     state: Annotated[
         str | None,
         Field(description="Sprint state (e.g., 'active', 'future', 'closed')"),
@@ -1220,7 +1220,7 @@ async def get_sprints_from_board(
 )
 async def get_sprint_issues(
     ctx: Context,
-    sprint_id: Annotated[str, Field(description="The id of sprint (e.g., '10001')")],
+    sprint_id: Annotated[str, Field(description="The id of sprint (e.g., '10001')", pattern=r"^\d+$")],
     fields: Annotated[
         str,
         Field(
@@ -2236,7 +2236,7 @@ async def transition_issue(
 @check_write_access
 async def create_sprint(
     ctx: Context,
-    board_id: Annotated[str, Field(description="The id of board (e.g., '1000')")],
+    board_id: Annotated[str, Field(description="The id of board (e.g., '1000')", pattern=r"^\d+$")],
     name: Annotated[str, Field(description="Name of the sprint (e.g., 'Sprint 1')")],
     start_date: Annotated[
         str, Field(description="Start time for sprint (ISO 8601 format)")
@@ -2282,7 +2282,7 @@ async def create_sprint(
 @check_write_access
 async def update_sprint(
     ctx: Context,
-    sprint_id: Annotated[str, Field(description="The id of sprint (e.g., '10001')")],
+    sprint_id: Annotated[str, Field(description="The id of sprint (e.g., '10001')", pattern=r"^\d+$")],
     name: Annotated[
         str | None, Field(description="(Optional) New name for the sprint")
     ] = None,
@@ -2343,7 +2343,7 @@ async def update_sprint(
 @check_write_access
 async def add_issues_to_sprint(
     ctx: Context,
-    sprint_id: Annotated[str, Field(description="Sprint ID to add issues to")],
+    sprint_id: Annotated[str, Field(description="Sprint ID to add issues to", pattern=r"^\d+$")],
     issue_keys: Annotated[
         str,
         Field(description="Comma-separated issue keys (e.g., 'PROJ-1,PROJ-2')"),

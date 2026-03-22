@@ -91,3 +91,12 @@ def get_custom_headers(env_var_name: str) -> dict[str, str]:
             headers[key] = value
 
     return headers
+
+
+def get_upload_base_dir() -> str:
+    """Return the base directory for file uploads.
+
+    Controlled by ``UPLOAD_BASE_DIR`` env var.  Defaults to the current
+    working directory.
+    """
+    return os.getenv("UPLOAD_BASE_DIR", os.getcwd())
